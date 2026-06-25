@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <title>Dynamic JS Month Calendar - Complete Step-by-Step Tutorial</title>
+  <style>
+    body { background: #fafafa; display: flex; justify-content: center; padding: 40px; font-family: sans-serif; }
+    .cal { width: 100%; max-width: 400px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+    .header { display: flex; justify-content: space-between; margin-bottom: 20px; align-items: center; font-weight: bold; font-size: 1.2rem;}
+    button { padding: 5px 15px; cursor: pointer; border: 1px solid #ccc; background: white; border-radius: 4px;}
+    .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;}
+    .header-day { font-weight: bold; color: #888; padding-bottom: 10px;}
+    .day { padding: 10px; background: #f9f9f9; border-radius: 4px; color: #333; cursor: pointer; transition: 0.2s;}
+    .day:hover { background: #eee; }
+    .day.active { background: #3b82f6; color: white; font-weight: bold; }
+    .empty { background: transparent; }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Dynamic JS Month Calendar - Complete Step-by-Step Tutorial">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/js-month-calendar.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Dynamic JS Month Calendar - Complete Step-by-Step Tutorial">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/js-month-calendar.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Dynamic JS Month Calendar - Complete Step-by-Step Tutorial" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Dynamic JS Month Calendar - Complete Step-by-Step Tutorial</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/js-month-calendar" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="js-month-calendar.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+  <div class="cal">
+    <div class="header">
+      <button onclick="prevMonth()">Prev</button>
+      <div id="monthLabel"></div>
+      <button onclick="nextMonth()">Next</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const labels = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    
+    let currentDate = new Date();
+    
+    function render() {
+      const y = currentDate.getFullYear();
+      const m = currentDate.getMonth();
+      document.getElementById('monthLabel').innerText = `${months[m]} ${y}`;
+      
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      labels.forEach(l => grid.innerHTML += `<div class="header-day">${l}</div>`);
+      
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      
+      // Empty spaces
+      for(let i=0; i<firstDay; i++) grid.innerHTML += `<div class="empty"></div>`;
+      // Days
+      for(let d=1; d<=daysInMonth; d++) {
+        grid.innerHTML += `<div class="day">${d}</div>`;
+      }
+    }
+    
+    document.getElementById('grid').addEventListener('click', function(e) {
+      if (e.target.classList.contains('day')) {
+        document.querySelectorAll('.day').forEach(el => el.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+    
+    function prevMonth() { currentDate.setMonth(currentDate.getMonth() - 1); render(); }
+    function nextMonth() { currentDate.setMonth(currentDate.getMonth() + 1); render(); }
+    render();
+  </script>
+
+
+</body></html>
